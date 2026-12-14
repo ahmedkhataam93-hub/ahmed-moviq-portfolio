@@ -495,6 +495,11 @@
           dy = vy - (dh - vh) / 2;
         }
         ctx.drawImage(loadedImg, dx, dy, dw, dh);
+        ctx.fillStyle = "rgba(5,5,8,0.62)";
+        ctx.fillRect(vx, vy, vw, vh);
+        var fw = vw, fh = vw / imgRatio;
+        if (fh > vh) { fh = vh; fw = vh * imgRatio; }
+        ctx.drawImage(loadedImg, vx + (vw - fw) / 2, vy + (vh - fh) / 2, fw, fh);
       } catch (err) {
         drawCinemaFallbackGradient(ctx, vx, vy, vw, vh, index);
       }
